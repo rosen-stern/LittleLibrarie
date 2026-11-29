@@ -3,7 +3,7 @@ import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
 import { playSound } from "./sounds.js";
-import { ground } from "./level.js";
+import { ground, wallA, wallB } from "./level.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
@@ -96,10 +96,16 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 		// COLLISIONS
 		this.collides(ground, () => {
-      console.log('Book hit the ground!! PLaying: ' + this.sound_drop);
 	  	playSound(this.sound_drop);
     });
 
+	this.collides(wallA, () => {
+	  	playSound(this.sound_drop);
+    });
+
+	this.collides(wallB, () => {
+	  	playSound(this.sound_drop);
+    });
 
 
 
