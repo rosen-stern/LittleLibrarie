@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" type="text/css" href="style.css" />
 
-<script src="https://cdn.jsdelivr.net/npm/p5.party@latest/dist/p5.party.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5.party@latest/dist/p5.party.js"></script>
 
   <script type="module" src="https://q5js.org/q5.js"></script>
   <script type="module" src="https://q5play.org/q5play.js"></script>
@@ -23,10 +23,45 @@
   <script type="module" src="scripts/server-connection.js"></script>
   <script type="module" src="scripts/main.js"></script>
   <script type="module" src="scripts/cursors.js"></script>
+  <script type="module" src="scripts/settings.js"></script>
 </head>
 
 <body id="gameplay-body">
   <h1>Little Librarie</h1>
+
+  <button id="settings-button">Settings</button>
+
+
+  <div id="settings-dialog" class="display-none">
+    <h2>Settings</h2>
+
+    <div class="settings-group">
+
+      <div><label for="screenName">Player name</label>
+      <input type="text" id="screenName" name="screenName" value="" /></div>
+
+  <div><label for="playerColor">Player color</label>
+  <input type="color" id="playerColor" name="playerColor" value="#e66465" /></div>
+
+
+
+      <div>
+       
+        <label for="ambiance">Ambiance</label>
+        <input type="range" id="ambiance" name="cowbell" min="0" max="100" value="90" step="10" />
+      </div>
+
+
+            <div>
+        <label for="sound-effects">Sound effects</label>
+        <input type="range" id="sound-effects" name="cowbell" min="0" max="100" value="90" step="10" />
+      </div>
+
+    </div>
+
+    <button id="settings-save">Save settings</button>
+
+  </div>
 
 </body>
 

@@ -1,5 +1,5 @@
 import { room } from './server-connection.js';
-export { me, guests, showCursors, updateMyCursorPosition, cursorSetup };
+export { me, guests, showCursors, updateMyCursorPosition, cursorSetup, localStorageColor, localStorageScreenName };
 
 
 
