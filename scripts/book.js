@@ -1,7 +1,9 @@
 export { Book, genres, bookLengths, bookHeights };
+import { bookTitles } from "../assets/words/book-titles.js";
+import { authorNames } from "../assets/words/author-names.js";
+import { getRandomInt } from "./manager.js";
 
-
-let genres = ["red", "yellow", "green", "blue"];
+let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeights = ["squat", "medium-height", "tall"];
 
@@ -19,14 +21,33 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 		super();
 
+
+
+
 		// Book attributes copied here in case we want to reference them from this
 		// instance of the object directly (as opposed to from shared)
 		this.id = id;
 		this.length = length;
 		this.height = height;
-		this.title = title;
-		this.author = author;
+
+		this.title = "";
+		let temp_title_length = getRandomInt(2) + 1;
+		for (var i = 0; i < temp_title_length; i++) {
+
+			this.title += bookTitles[getRandomInt(bookTitles.length)] + " ";
+		}
+
+
+		this.author = "";
+		let temp_author_length = getRandomInt(2) + 1;
+		for (var i = 0; i < temp_author_length; i++) {
+			this.author = authorNames[getRandomInt(authorNames.length)] + " ";
+		}
+
+
+
 		this.genre = genre;
+
 
 		// Additional attributes
 		this.grabbed = false;
@@ -47,6 +68,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 		// Use attributes to render Book
 		this.draw = function () {
+
 			fill(this.genre);
 			if (this.grabbedByOther) {
 				stroke(this.strokeColorOther);
@@ -60,10 +82,26 @@ class Book extends class { constructor() { return new Sprite(); } } {
 				stroke('black');
 				strokeWeight(1);
 			}
+
+			//images
 			rect(-this.width / 2, -this.height / 2, this.width, this.height);
 			image(this.img);
-			image(this.img, -12, 0);
-			image(this.img, 12, 0);
+			image(this.img, 0, 0);
+
+			//titles
+			strokeWeight(2);
+			textSize(30);
+			fill('black');
+			textFont('Grascii');
+
+			push();
+			rotate(90);
+			text(this.title, 0-textWidth(this.title)/2, textAscent(this.title)-10);
+			pop();
+
+
+
+			// image(this.img, 12, 0);
 		};
 
 		this.update = function () {
