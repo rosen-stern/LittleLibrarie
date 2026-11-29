@@ -126,10 +126,11 @@ class LibraryManager {
 
                 let b = this.books[i];
 
-                if (this.isHost && !b.grabbedByOther) {
+                if (this.isHost && !b.grabbedByOther && movedPosition(b, this.shared.books[b.id])) {
                     this.shared.books[b.id].x = b.x;
                     this.shared.books[b.id].y = b.y;
                     this.shared.books[b.id].rotation = b.rotation;
+                    console.log("Updating position of book " + b.id);
                 }
 
                 //else if (!this.isHost && b.grabbed && !b.grabbedByOther) {
@@ -232,6 +233,12 @@ class LibraryManager {
     }
 }
 
+
+function movedPosition(a, b) {
+    // Previously checked for any change in position: (b.x != this.shared.books[b.id].x) && (b.y != this.shared.books[b.id].y)
+    // But ignoring tiny changes might be better for the physics engine:
+    return (a.x - b.x) ** 2 + (a.y - b.y) ** 2 > 0.1;
+}
 
 function validColor(strColor) {
     const s = new Option().style;
