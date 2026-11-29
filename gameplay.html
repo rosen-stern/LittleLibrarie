@@ -19,11 +19,11 @@
   <script type="module" src="https://q5play.org/q5play.js"></script>
 
 
-
   <script type="module" src="scripts/server-connection.js"></script>
   <script type="module" src="scripts/main.js"></script>
   <script type="module" src="scripts/cursors.js"></script>
   <script type="module" src="scripts/settings.js"></script>
+  <script type="module" src="scripts/sounds.js"></script>
 </head>
 
 <body id="gameplay-body">
@@ -38,21 +38,23 @@
     <div class="settings-group">
 
       <div><label for="screenName">Player name</label>
-      <input type="text" id="screenName" name="screenName" value="" /></div>
+        <input type="text" id="screenName" name="screenName" value="" />
+      </div>
 
-  <div><label for="playerColor">Player color</label>
-  <input type="color" id="playerColor" name="playerColor" value="#e66465" /></div>
+      <div><label for="playerColor">Player color</label>
+        <input type="color" id="playerColor" name="playerColor" value="#e66465" />
+      </div>
 
 
 
       <div>
-       
+
         <label for="ambiance">Ambiance</label>
         <input type="range" id="ambiance" name="cowbell" min="0" max="100" value="90" step="10" />
       </div>
 
 
-            <div>
+      <div>
         <label for="sound-effects">Sound effects</label>
         <input type="range" id="sound-effects" name="cowbell" min="0" max="100" value="90" step="10" />
       </div>
