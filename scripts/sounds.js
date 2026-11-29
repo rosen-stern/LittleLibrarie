@@ -1,17 +1,38 @@
-export {loadSounds}
+export { playSound }
 
+let temp_sound = "";
 const sounds = new Map();
+
+let start_sounds = [];
 
 loadSounds();
 
-function loadSounds(){
+function loadSounds() {
+    addSound("chatter", './assets/sound-effects/atmosphere/walla/crowd.wav', true, true);
+    addSound("thin_examine", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinDrop.wav', false, false);
 
-const temp_sound = new Audio('./assets/sound-effects/atmosphere/walla/crowd.wav');
-temp_sound.loop = true;
+}
 
-sounds.set("chatter", temp_sound)
+function addSound(name, location, loop = false, playOnStart = false) {
 
-sounds.get("chatter").load();
+    temp_sound = new Audio(location);
+    temp_sound.loop = loop;
+    sounds.set(name, temp_sound)
+
+    sounds.get(name).load();
+
+    if (playOnStart) {
+        start_sounds.push(name)
+    }
+
+
+}
+
+function playSound(name){
+
+sounds.get(name).play().catch(error => {
+            console.log("Playback failed:", error);
+        });
 
 }
 
@@ -19,9 +40,13 @@ sounds.get("chatter").load();
 
 // Sounds that play on loop at the start of the game (on click of DOM)
 document.addEventListener('click', () => {
-sounds.get("chatter").play().catch(error => {
-  console.log("Playback failed:", error);
-});
+
+    for (var i = 0; i < start_sounds.length; i++) {
+        sounds.get(start_sounds[i]).play().catch(error => {
+            console.log("Playback failed:", error);
+        });
+
+    }
 
 }, { once: false });
 

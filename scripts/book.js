@@ -2,6 +2,7 @@ export { Book, genres, bookLengths, bookHeights };
 import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
+import { playSound } from "./sounds.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
@@ -66,6 +67,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.y = y;
 		this.img = img;
 
+		this.playedPickUpSound = false;
+
 		// Use attributes to render Book
 		this.draw = function () {
 
@@ -77,6 +80,11 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			else if (this.grabbed) {
 				stroke(this.strokeColorMe);
 				strokeWeight(5);
+				if (!this.playedPickUpSound) {
+					playSound("thin_examine");
+					this.playedPickUpSound = true;
+				}
+
 			}
 			else {
 				stroke('black');
@@ -89,6 +97,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			image(this.img, 0, 0);
 
 			//titles
+			stroke('black');
 			strokeWeight(2);
 			textSize(30);
 			fill('black');
@@ -96,7 +105,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 			push();
 			rotate(90);
-			text(this.title, 0-textWidth(this.title)/2, textAscent(this.title)-10);
+			text(this.title, 0 - textWidth(this.title) / 2, textAscent(this.title) - 10);
 			pop();
 
 
@@ -112,6 +121,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			else {
 				if (this.grabbed == true) { this.manager.deselect(); }
 				this.grabbed = false;
+				this.playedPickUpSound = false;
 			}
 		};
 
