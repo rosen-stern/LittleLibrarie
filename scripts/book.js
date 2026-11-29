@@ -2,6 +2,8 @@ export { Book, genres, bookLengths, bookHeights };
 import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
+import { playSound } from "./sounds.js";
+import { ground, wallA, wallB } from "./level.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
@@ -30,6 +32,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.length = length;
 		this.height = height;
 
+		// RANDOMLY CHOOSE TITLE, BETWEEN 1-3 WORDS
 		this.title = "";
 		let temp_title_length = getRandomInt(2) + 1;
 		for (var i = 0; i < temp_title_length; i++) {
@@ -38,6 +41,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 
+
+		// RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
 		this.author = "";
 		let temp_author_length = getRandomInt(2) + 1;
 		for (var i = 0; i < temp_author_length; i++) {
@@ -45,6 +50,27 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 
+		// SOUNDS
+		this.playedPickUpSound = false;
+
+		switch (this.length) {
+			case 40:
+				this.sound_pickup = "thin_pickup";
+				this.sound_drop = "thin_drop";
+				break;
+			case 60:
+				this.sound_pickup = "medium_pickup";
+				this.sound_drop = "medium_drop";
+				break;
+			case 80:
+				this.sound_pickup = "thick_pickup";
+				this.sound_drop = "thick_drop";
+				break;
+			default:
+		}
+
+
+		// COLORS / STYLES OF BOOKS 
 
 		this.genre = genre;
 
@@ -66,6 +92,23 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.y = y;
 		this.img = img;
 
+
+
+		// COLLISIONS
+		this.collides(ground, () => {
+	  	playSound(this.sound_drop);
+    });
+
+	this.collides(wallA, () => {
+	  	playSound(this.sound_drop);
+    });
+
+	this.collides(wallB, () => {
+	  	playSound(this.sound_drop);
+    });
+
+
+
 		// Use attributes to render Book
 		this.draw = function () {
 
@@ -77,6 +120,11 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			else if (this.grabbed) {
 				stroke(this.strokeColorMe);
 				strokeWeight(5);
+				if (!this.playedPickUpSound) {
+					playSound(this.sound_pickup);
+					this.playedPickUpSound = true;
+				}
+
 			}
 			else {
 				stroke('black');
@@ -89,6 +137,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			image(this.img, 0, 0);
 
 			//titles
+			stroke('black');
 			strokeWeight(2);
 			textSize(30);
 			fill('black');
@@ -96,7 +145,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 			push();
 			rotate(90);
-			text(this.title, 0-textWidth(this.title)/2, textAscent(this.title)-10);
+			text(this.title, 0 - textWidth(this.title) / 2, textAscent(this.title) - 10);
 			pop();
 
 
@@ -112,6 +161,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			else {
 				if (this.grabbed == true) { this.manager.deselect(); }
 				this.grabbed = false;
+				this.playedPickUpSound = false;
 			}
 		};
 
@@ -127,6 +177,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 	}
+
+
 	updateToShared() {
 		// Update shared info if Book status changes (e.g. give to patron)
 		// Call callback function from here?
