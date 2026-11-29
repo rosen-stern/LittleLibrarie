@@ -7,8 +7,6 @@ let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeights = ["squat", "medium-height", "tall"];
 
-let colorMap = { "lavender": "#e6e6fa", "bisque": "#ffe4c4", "darkseagreen": "#8fbc8f", "lightcyan": "#e0ffff" }
-
 
 // Constructor for book sprite
 // This is for rendering the books and listening for clicks/grabs
@@ -71,7 +69,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		// Use attributes to render Book
 		this.draw = function () {
 
-			fill(colorMap[this.genre]);
+			fill(this.genre);
 			if (this.grabbedByOther) {
 				stroke(this.strokeColorOther);
 				strokeWeight(5);
@@ -110,11 +108,11 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			if (this.joints.length > 0) {
 				if (this.grabbed == false) { this.manager.selectBook(this); }
 				this.grabbed = true;
-				// if (!this.manager.isHost) { this.physics = KINEMATIC; console.log("Setting book physics to KINEMATIC."); }
 			}
 			else {
 				if (this.grabbed == true) { this.manager.deselect(); }
 				this.grabbed = false;
+				this.playedPickUpSound = false;
 			    // if (!this.manager.isHost) { this.physics = STATIC; }
 			}
 		};
@@ -128,16 +126,6 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			this.physicsType = 'STATIC';
 			this.x = -4000;
 			this.y = -4000;
-		}
-
-		this.setManager = function (manager) {
-			this.manager = manager;
-			if (!this.manager.isHost) {
-				// this.grabbable = false;
-				// this.physicsType = 'STATIC';
-				// this.physics = STATIC;
-				return;
-			}
 		}
 
 	}
@@ -176,9 +164,9 @@ function renderBookArt(genre) {
 	//else if (genre == "green") { return load('assets/genrePattern.png'); }
 	//else if (genre == "orange") { return '$'; }
 	//return 'O';
-	if (genre == "lavender") { return load('assets/genrePattern1.png'); }
-	else if (genre == "bisque") { return load('assets/genrePattern2.png'); }
-	else if (genre == "darkseagreen") { return load('assets/genrePattern3.png'); }
-	else if (genre == "lightcyan") { return load('assets/genrePattern4.png'); }
+	if (genre == "red") { return load('assets/genrePattern1.png'); }
+	else if (genre == "yellow") { return load('assets/genrePattern2.png'); }
+	else if (genre == "green") { return load('assets/genrePattern3.png'); }
+	else if (genre == "blue") { return load('assets/genrePattern4.png'); }
 	return load('assets/genrePattern.png');;
 }

@@ -1,5 +1,5 @@
 import { room } from './server-connection.js';
-export { me, guests, showCursors, updateMyCursorPosition, cursorSetup };
+export { me, guests, showCursors, updateMyCursorPosition, cursorSetup, localStorageColor, localStorageScreenName, updateColor, updateScreenName };
 
 
 
@@ -9,11 +9,11 @@ let guests = await p5party.loadGuestShareds();
 
 var guestsNumber = guests.length;
 
-  var localStorageScreenName = localStorage.getItem('screenName');
+var localStorageScreenName = localStorage.getItem('screenName');
 
-  var localStorageColor = localStorage.getItem('playerColor');
-  
-    var localStorageID = localStorage.getItem('myID');
+var localStorageColor = localStorage.getItem('playerColor');
+
+var localStorageID = localStorage.getItem('myID');
 
 
 
@@ -43,12 +43,12 @@ async function checkGuestNumber() {
 async function showCursors() {
 
 
- await checkGuestNumber();
+  await checkGuestNumber();
 
 
   // draw each guests cursor
   for (const p of guests) {
-  
+
     if (p.id != me.id) {
       strokeWeight(0);
       fill('white');
@@ -77,6 +77,22 @@ function updateMyCursorPosition() {
   me.y = mouseY;
 }
 
+function updateColor(newColor) {
+
+  localStorage.setItem('playerColor', newColor);
+  localStorageColor = localStorage.getItem('playerColor');
+  cursorSetup();
+
+}
 
 
+function updateScreenName(newScreenName) {
+
+  localStorage.setItem('screenName', newScreenName)
+  localStorageScreenName = localStorage.getItem('screenName');
+  cursorSetup();
+
+
+
+}
 

@@ -36,7 +36,7 @@ canvas.addEventListener("pointerdown", (e) => {
 q5.setup = function () {
 
 
-
+// loadSounds();
   cursorSetup()
 
   lvlManager = new LevelManager();

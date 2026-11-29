@@ -1,4 +1,7 @@
-export { LevelManager };
+export { LevelManager, ground, groundA, groundB, wallA, wallB };
+
+let groundA, groundB, ground, wallA, wallB;
+
 
 
 class LevelManager {
@@ -8,6 +11,8 @@ class LevelManager {
 
   ball = null;
 
+  
+
   constructor() {
 
     world.gravity.y = 10;
@@ -16,7 +21,7 @@ class LevelManager {
     this.ball.diameter = 50;
     this.ball.img = ':)';
 
-    let groundA = new Sprite();
+    groundA = new Sprite();
     groundA.x = -120;
     groundA.width = 220;
     groundA.rotation = 30;
@@ -24,7 +29,7 @@ class LevelManager {
     groundA.stroke = 'black';
     groundA.strokeWeight = 1;
 
-    let groundB = new Sprite();
+    groundB = new Sprite();
     groundB.x = 120;
     groundB.width = 220;
     groundB.rotation = -30;
@@ -32,21 +37,21 @@ class LevelManager {
     groundB.stroke = 'black';
     groundB.strokeWeight = 1;
 
-    let ground = new Sprite();
+    ground = new Sprite();
     ground.y = 300;
     ground.width = 1920 + 48;
     ground.physics = STATIC;
     ground.stroke = 'black';
     ground.strokeWeight = 1;
 
-    let wallA = new Sprite();
+    wallA = new Sprite();
     wallA.w = 40;
     wallA.h = 3240;
     wallA.x = -700 - 24;
     wallA.y = -1080;
     wallA.physics = STATIC;
 
-    let wallB = new Sprite();
+    wallB = new Sprite();
     wallB.w = 40;
     wallB.h = 3240;
     wallB.x = 700 + 24;
