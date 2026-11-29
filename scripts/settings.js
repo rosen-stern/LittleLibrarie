@@ -1,4 +1,4 @@
-import { localStorageColor, localStorageScreenName } from "./cursors.js";
+import { localStorageColor, localStorageScreenName, updateColor, updateScreenName } from "./cursors.js";
 
 
 let settings_dialog = document.getElementById("settings-dialog");
@@ -65,4 +65,7 @@ function saveSettings() {
     settings_dialog.classList.add("display-none");
     gameplay_area[0].classList.remove("display-none");
     settings_button.classList.remove("display-none");
+
+    updateColor(color_input.value);
+    updateScreenName(screenname_input.value);
 }
