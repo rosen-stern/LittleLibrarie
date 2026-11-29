@@ -7,6 +7,7 @@ import { playSound } from "./sounds.js";
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeights = ["squat", "medium-height", "tall"];
+let bookSounds = ["thin_pickup", "medium_pickup", "thick_pickup"];
 
 
 // Constructor for book sprite
@@ -31,6 +32,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.length = length;
 		this.height = height;
 
+		// RANDOMLY CHOOSE TITLE, BETWEEN 1-3 WORDS
 		this.title = "";
 		let temp_title_length = getRandomInt(2) + 1;
 		for (var i = 0; i < temp_title_length; i++) {
@@ -39,6 +41,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 
+
+		// RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
 		this.author = "";
 		let temp_author_length = getRandomInt(2) + 1;
 		for (var i = 0; i < temp_author_length; i++) {
@@ -46,6 +50,27 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 
+		// SOUNDS
+		this.playedPickUpSound = false;
+
+		switch (this.length) {
+			case 40:
+				this.sound_pickup = "thin_pickup";
+				this.sound_drop = "thin_drop";
+				break;
+			case 60:
+				this.sound_pickup = "medium_pickup";
+				this.sound_drop = "medium_drop";
+				break;
+			case 80:
+				this.sound_pickup = "thick_pickup";
+				this.sound_drop = "thick_drop";
+				break;
+			default:
+		}
+
+
+		// COLORS / STYLES OF BOOKS 
 
 		this.genre = genre;
 
@@ -67,7 +92,6 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.y = y;
 		this.img = img;
 
-		this.playedPickUpSound = false;
 
 		// Use attributes to render Book
 		this.draw = function () {
@@ -81,7 +105,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 				stroke(this.strokeColorMe);
 				strokeWeight(5);
 				if (!this.playedPickUpSound) {
-					playSound("thin_examine");
+					playSound(this.sound_pickup);
 					this.playedPickUpSound = true;
 				}
 
@@ -137,6 +161,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 	}
+
+
 	updateToShared() {
 		// Update shared info if Book status changes (e.g. give to patron)
 		// Call callback function from here?

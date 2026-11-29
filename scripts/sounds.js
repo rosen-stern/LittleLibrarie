@@ -9,7 +9,15 @@ loadSounds();
 
 function loadSounds() {
     addSound("chatter", './assets/sound-effects/atmosphere/walla/crowd.wav', true, true);
-    addSound("thin_examine", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinDrop.wav', false, false);
+    addSound("thin_pickup", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinDrop.wav', false, false);
+    addSound("medium_pickup", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_MediumDrop.wav', false, false);
+    addSound("thick_pickup", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThickDrop.wav', false, false);
+
+    addSound("thin_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinOversizedDrop.wav', false, false);
+    addSound("medium_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_MediumOversizedDrop.wav', false, false);
+    addSound("thick_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThickOversizedDrop.wav', false, false);
+
+
 
 }
 
