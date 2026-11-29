@@ -110,11 +110,12 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			if (this.joints.length > 0) {
 				if (this.grabbed == false) { this.manager.selectBook(this); }
 				this.grabbed = true;
+				// if (!this.manager.isHost) { this.physics = KINEMATIC; console.log("Setting book physics to KINEMATIC."); }
 			}
 			else {
 				if (this.grabbed == true) { this.manager.deselect(); }
 				this.grabbed = false;
-			    if (!this.manager.isHost) { this.physics = STATIC; }
+			    // if (!this.manager.isHost) { this.physics = STATIC; }
 			}
 		};
 
@@ -134,7 +135,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			if (!this.manager.isHost) {
 				// this.grabbable = false;
 				// this.physicsType = 'STATIC';
-				this.physics = STATIC;
+				// this.physics = STATIC;
+				return;
 			}
 		}
 

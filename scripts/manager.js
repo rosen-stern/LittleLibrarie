@@ -133,11 +133,11 @@ class LibraryManager {
                     console.log("Updating position of book " + b.id);
                 }
 
-                //else if (!this.isHost && b.grabbed && !b.grabbedByOther) {
-                //    this.shared.books[b.id].x = b.x;
-                //    this.shared.books[b.id].y = b.y;
-                //    this.shared.books[b.id].rotation = b.rotation;
-                //}
+                else if (!this.isHost && b.grabbed && !b.grabbedByOther && movedPosition(b, this.shared.books[b.id])) {
+                    this.shared.books[b.id].x = b.x;
+                    this.shared.books[b.id].y = b.y;
+                    this.shared.books[b.id].rotation = b.rotation;
+                }
 
                 else {
                     b.x = this.shared.books[b.id].x;
