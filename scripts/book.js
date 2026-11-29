@@ -3,11 +3,11 @@ import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
 import { playSound } from "./sounds.js";
+import { ground } from "./level.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeights = ["squat", "medium-height", "tall"];
-let bookSounds = ["thin_pickup", "medium_pickup", "thick_pickup"];
 
 
 // Constructor for book sprite
@@ -91,6 +91,16 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.x = x;
 		this.y = y;
 		this.img = img;
+
+
+
+		// COLLISIONS
+		this.collides(ground, () => {
+      console.log('Book hit the ground!! PLaying: ' + this.sound_drop);
+	  	playSound(this.sound_drop);
+    });
+
+
 
 
 		// Use attributes to render Book
