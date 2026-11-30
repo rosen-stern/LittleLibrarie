@@ -15,6 +15,7 @@ class LibraryManager {
     me = null;
     playerIDs = [];
     lastUpdateCount = 0;
+    lastPlayerPosition = { x: 0, y: 0 };
 
     // Library stuff
     patrons = {};
@@ -115,6 +116,17 @@ class LibraryManager {
             if (p.fulfilled && (this.shared.patrons[p.ID].fulfilled == -1)) { 
                 this.shared.patrons[p.ID].fulfilled = p.bookID; 
                 this.shared.updateCount += 1;
+                console.log("Retry fulfilling request " + p.id);
+            }
+        }
+        
+        // If book deselected locally but doesn't show up in shared, try updating shared again
+        for (var i in this.books) {
+            let b = this.books[i];
+            if (!b.grabbed && (this.shared.books[b.id].selected[0] == this.me.id)) { 
+                this.shared.books[b.id].selected = ["", "", ""]; 
+                this.shared.updateCount += 1;
+                console.log("Retry deselecting book " + b.id);
             }
         }
 
@@ -126,17 +138,22 @@ class LibraryManager {
 
                 let b = this.books[i];
 
-                if (this.isHost && !b.grabbedByOther && movedPosition(b, this.shared.books[b.id])) {
+                if (this.isHost && !(b.grabbed || b.grabbedByOther) && movedPosition(b, this.shared.books[b.id])) {
                     this.shared.books[b.id].x = b.x;
                     this.shared.books[b.id].y = b.y;
                     this.shared.books[b.id].rotation = b.rotation;
-                    console.log("Updating position of book " + b.id);
+                    console.log("Updating position of book " + b.id + " with host physics");
                 }
 
-                else if (!this.isHost && b.grabbed && !b.grabbedByOther && movedPosition(b, this.shared.books[b.id])) {
+                else if (b.grabbed && !b.grabbedByOther && movedPosition(this.me, this.lastPlayerPosition)) {
                     this.shared.books[b.id].x = b.x;
                     this.shared.books[b.id].y = b.y;
                     this.shared.books[b.id].rotation = b.rotation;
+                    console.log("Updating position of book " + b.id + " via player interaction");
+                }
+
+                else if (b.grabbed && !b.grabbedByOther && !movedPosition(this.me, this.lastPlayerPosition)) {
+                    console.log("Player holding book " + b.id + " without moving");
                 }
 
                 else {
@@ -146,6 +163,9 @@ class LibraryManager {
                 }
             }
         }
+
+        this.lastPlayerPosition.x = this.me.x;
+        this.lastPlayerPosition.y = this.me.y;
 
         // For all other actions/events, only update when updateCount increases
         if (this.shared.updateCount > this.lastUpdateCount) {
@@ -178,7 +198,7 @@ class LibraryManager {
                 // If book is flagged as selected find out which player should have control
                 else if (this.shared.books[b.id].selected[0] != "") {
 
-                    // If trackObjectsWithHost set to true, host does all tracking
+                    // If resolveObjectsWithHost set to true, host does all tracking
                     if (resolveObjectsWithHost) {
 
                         // Only the host should resolve who has selected book
@@ -205,7 +225,7 @@ class LibraryManager {
                         }
                     }
 
-                    // If trackObjectsWithHost set to false, everyone tries to modify "shared" and whoever wins gets control
+                    // If resolveObjectsWithHost set to false, everyone tries to modify "shared" and whoever wins gets control
                     else {
 
                         let pid = this.shared.books[b.id].selected[0];
@@ -287,7 +307,7 @@ function generateBook(i) {
         genre: genres[getRandomInt(4)],
         x: 10, y: -80,
         rotation: 0,
-        selected: false,
+        selected: ["", "", ""],
         checkedout: false
     }
 }

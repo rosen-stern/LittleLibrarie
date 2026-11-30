@@ -2,10 +2,14 @@ export { Book, genres, bookLengths, bookHeights };
 import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
+import { playSound } from "./sounds.js";
+import { ground, wallA, wallB } from "./level.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeights = ["squat", "medium-height", "tall"];
+
+let colorMap = { "lavender": "#e6e6fa", "bisque": "#ffe4c4", "darkseagreen": "#8fbc8f", "lightcyan": "#e0ffff" }
 
 
 // Constructor for book sprite
@@ -30,6 +34,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.length = length;
 		this.height = height;
 
+		// RANDOMLY CHOOSE TITLE, BETWEEN 1-3 WORDS
 		this.title = "";
 		let temp_title_length = getRandomInt(2) + 1;
 		for (var i = 0; i < temp_title_length; i++) {
@@ -38,6 +43,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 
+
+		// RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
 		this.author = "";
 		let temp_author_length = getRandomInt(2) + 1;
 		for (var i = 0; i < temp_author_length; i++) {
@@ -45,6 +52,27 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		}
 
 
+		// SOUNDS
+		this.playedPickUpSound = false;
+
+		switch (this.length) {
+			case 40:
+				this.sound_pickup = "thin_pickup";
+				this.sound_drop = "thin_drop";
+				break;
+			case 60:
+				this.sound_pickup = "medium_pickup";
+				this.sound_drop = "medium_drop";
+				break;
+			case 80:
+				this.sound_pickup = "thick_pickup";
+				this.sound_drop = "thick_drop";
+				break;
+			default:
+		}
+
+
+		// COLORS / STYLES OF BOOKS 
 
 		this.genre = genre;
 
@@ -66,10 +94,27 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.y = y;
 		this.img = img;
 
+
+
+		// COLLISIONS
+		this.collides(ground, () => {
+	  	playSound(this.sound_drop);
+    });
+
+	this.collides(wallA, () => {
+	  	playSound(this.sound_drop);
+    });
+
+	this.collides(wallB, () => {
+	  	playSound(this.sound_drop);
+    });
+
+
+
 		// Use attributes to render Book
 		this.draw = function () {
 
-			fill(this.genre);
+			fill(colorMap[this.genre]);
 			if (this.grabbedByOther) {
 				stroke(this.strokeColorOther);
 				strokeWeight(5);
@@ -77,6 +122,11 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			else if (this.grabbed) {
 				stroke(this.strokeColorMe);
 				strokeWeight(5);
+				if (!this.playedPickUpSound) {
+					playSound(this.sound_pickup);
+					this.playedPickUpSound = true;
+				}
+
 			}
 			else {
 				stroke('black');
@@ -89,6 +139,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			image(this.img, 0, 0);
 
 			//titles
+			stroke('black');
 			strokeWeight(2);
 			textSize(30);
 			fill('black');
@@ -96,7 +147,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 			push();
 			rotate(90);
-			text(this.title, 0-textWidth(this.title)/2, textAscent(this.title)-10);
+			text(this.title, 0 - textWidth(this.title) / 2, textAscent(this.title) - 10);
 			pop();
 
 
@@ -113,7 +164,6 @@ class Book extends class { constructor() { return new Sprite(); } } {
 				if (this.grabbed == true) { this.manager.deselect(); }
 				this.grabbed = false;
 				this.playedPickUpSound = false;
-			    // if (!this.manager.isHost) { this.physics = STATIC; }
 			}
 		};
 
@@ -128,7 +178,19 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			this.y = -4000;
 		}
 
+		this.setManager = function (manager) {
+			this.manager = manager;
+			if (!this.manager.isHost) {
+				// this.grabbable = false;
+				// this.physicsType = 'STATIC';
+				// this.physics = STATIC;
+				return;
+			}
+		}
+
 	}
+
+
 	updateToShared() {
 		// Update shared info if Book status changes (e.g. give to patron)
 		// Call callback function from here?
@@ -164,9 +226,9 @@ function renderBookArt(genre) {
 	//else if (genre == "green") { return load('assets/genrePattern.png'); }
 	//else if (genre == "orange") { return '$'; }
 	//return 'O';
-	if (genre == "red") { return load('assets/genrePattern1.png'); }
-	else if (genre == "yellow") { return load('assets/genrePattern2.png'); }
-	else if (genre == "green") { return load('assets/genrePattern3.png'); }
-	else if (genre == "blue") { return load('assets/genrePattern4.png'); }
+	if (genre == "lavender") { return load('assets/genrePattern1.png'); }
+	else if (genre == "bisque") { return load('assets/genrePattern2.png'); }
+	else if (genre == "darkseagreen") { return load('assets/genrePattern3.png'); }
+	else if (genre == "lightcyan") { return load('assets/genrePattern4.png'); }
 	return load('assets/genrePattern.png');;
 }
