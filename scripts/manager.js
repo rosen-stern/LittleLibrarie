@@ -5,6 +5,7 @@ export { LibraryManager, requestsContainer, getRandomInt }
 
 let trackObjectsWithHost = true;
 let resolveObjectsWithHost = false;
+let debugging = false;
 
 
 class LibraryManager {
@@ -142,7 +143,7 @@ class LibraryManager {
                     this.shared.books[b.id].x = b.x;
                     this.shared.books[b.id].y = b.y;
                     this.shared.books[b.id].rotation = b.rotation;
-                    console.log("Updating position of book " + b.id + " with host physics");
+                    if (debugging) { console.log("Updating position of book " + b.id + " with host physics"); }
                 }
 
                 else if (b.grabbed && !b.grabbedByOther && movedPosition(this.me, this.lastPlayerPosition)) {

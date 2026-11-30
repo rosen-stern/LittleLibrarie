@@ -55,6 +55,7 @@ async function showCursors() {
       rect(p.x - textWidth(p.screenName) / 2 - 10, p.y + 15, textWidth(p.screenName) + 20, 15);
 
       fill('black');
+      textFont('sans-serif');
       text(p.screenName, p.x - textWidth(p.screenName) / 2, p.y + 25);
 
 
