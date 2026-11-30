@@ -1,4 +1,4 @@
-export { Book, genres, bookLengths, bookHeights };
+export { Book, genres, bookLengths, bookHeights, generateTitle, generateAuthor };
 import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
@@ -8,6 +8,8 @@ import { ground, wallA, wallB } from "./level.js";
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeights = ["squat", "medium-height", "tall"];
+
+let colorMap = { "lavender": "#e6e6fa", "bisque": "#ffe4c4", "darkseagreen": "#8fbc8f", "lightcyan": "#e0ffff" }
 
 
 // Constructor for book sprite
@@ -31,23 +33,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.id = id;
 		this.length = length;
 		this.height = height;
-
-		// RANDOMLY CHOOSE TITLE, BETWEEN 1-3 WORDS
-		this.title = "";
-		let temp_title_length = getRandomInt(2) + 1;
-		for (var i = 0; i < temp_title_length; i++) {
-
-			this.title += bookTitles[getRandomInt(bookTitles.length)] + " ";
-		}
-
-
-
-		// RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
-		this.author = "";
-		let temp_author_length = getRandomInt(2) + 1;
-		for (var i = 0; i < temp_author_length; i++) {
-			this.author = authorNames[getRandomInt(authorNames.length)] + " ";
-		}
+		this.title = title;
+		this.author = author;
 
 
 		// SOUNDS
@@ -112,7 +99,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		// Use attributes to render Book
 		this.draw = function () {
 
-			fill(this.genre);
+			fill(colorMap[this.genre]);
 			if (this.grabbedByOther) {
 				stroke(this.strokeColorOther);
 				strokeWeight(5);
@@ -176,6 +163,16 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			this.y = -4000;
 		}
 
+		this.setManager = function (manager) {
+			this.manager = manager;
+			if (!this.manager.isHost) {
+				// this.grabbable = false;
+				// this.physicsType = 'STATIC';
+				// this.physics = STATIC;
+				return;
+			}
+		}
+
 	}
 
 
@@ -214,9 +211,30 @@ function renderBookArt(genre) {
 	//else if (genre == "green") { return load('assets/genrePattern.png'); }
 	//else if (genre == "orange") { return '$'; }
 	//return 'O';
-	if (genre == "red") { return load('assets/genrePattern1.png'); }
-	else if (genre == "yellow") { return load('assets/genrePattern2.png'); }
-	else if (genre == "green") { return load('assets/genrePattern3.png'); }
-	else if (genre == "blue") { return load('assets/genrePattern4.png'); }
+	if (genre == "lavender") { return load('assets/genrePattern1.png'); }
+	else if (genre == "bisque") { return load('assets/genrePattern2.png'); }
+	else if (genre == "darkseagreen") { return load('assets/genrePattern3.png'); }
+	else if (genre == "lightcyan") { return load('assets/genrePattern4.png'); }
 	return load('assets/genrePattern.png');;
+}
+
+function generateTitle() {
+	// RANDOMLY CHOOSE TITLE, BETWEEN 1-3 WORDS
+	let title = "";
+	let temp_title_length = getRandomInt(2) + 1;
+	for (var i = 0; i < temp_title_length; i++) {
+
+		title += bookTitles[getRandomInt(bookTitles.length)] + " ";
+	}
+	return title;
+}
+
+function generateAuthor() {
+  // RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
+	let author = "";
+	let temp_author_length = getRandomInt(2) + 1;
+	for (var i = 0; i < temp_author_length; i++) {
+		author = authorNames[getRandomInt(authorNames.length)] + " ";
+	}
+	return author;
 }
