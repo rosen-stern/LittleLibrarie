@@ -1,5 +1,5 @@
 import { Patron } from './patron.js';
-import { Book, genres, bookLengths, bookHeights } from './book.js';
+import { Book, genres, bookLengths, bookHeights, generateTitle, generateAuthor } from './book.js';
 export { LibraryManager, requestsContainer, getRandomInt }
 
 
@@ -303,7 +303,8 @@ function generateBook(i) {
         id: i,
         length: (getRandomInt(3) + 2) * 20,
         height: (getRandomInt(3) + 3) * 40,
-        title: "", author: "",
+        title: generateTitle(), 
+        author: generateAuthor(),
         genre: genres[getRandomInt(4)],
         x: 10, y: -80,
         rotation: 0,
