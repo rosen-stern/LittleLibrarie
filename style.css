@@ -237,6 +237,13 @@ input {
         display: flex;
         gap: 0px;
     }
+    
+    & .progress-bar {
+        margin: 10px;
+        width: 90%;
+        height: 10px;
+        background-color: #808080;
+    }
 
     /* Speech bubble design
     Source - https://stackoverflow.com/a/45012302

@@ -47,13 +47,39 @@ class Patron {
         let speech_bubble = createEl('div', '');
         speech_bubble.classList.add("speech-bubble");
 
-        let request_div = createEl('div', this.request);
+        let request_div = createEl('div', '');
         request_div.classList.add("request");
+
+        let request_text = createEl('div', this.request);
+        request_div.appendChild(request_text);
+        request_div.style.flexDirection = 'column';
+
         speech_bubble.appendChild(request_div);
 
         this.element.appendChild(speech_bubble);
 
         this.element.classList.add("show")
+
+        // Putting progress bar inside speech bubble for now (but can be outside)
+        let progressBar = createEl('div', '');
+        progressBar.classList.add("progress-bar");
+
+        // Can set style here or in CSS
+        //progressBar.style.backgroundColor = "#808080";
+        //progressBar.style.width = "75%";
+        //progressBar.style.height = "10px";
+
+        let indicator = createEl('div', '');
+        indicator.classList.add("progress-indicator");
+
+        // Must set style here because CSS is overwritten when indicator width is updated
+        indicator.style.backgroundColor = "#b0b0b0";
+        indicator.style.width = "80%";
+        indicator.style.height = "100%";
+        this.indicator = indicator;
+
+        progressBar.appendChild(indicator);
+        request_div.appendChild(progressBar);
 
         return this.element;
     }
@@ -70,6 +96,21 @@ class Patron {
         this.bookID = bookID;
 
         console.log("Patron request fulfilled")
+    }
+    startTimer(interval) {
+        this.timer = interval;
+        this.totalTime = interval;
+        this.previousTime = performance.now();
+    }
+    update() {
+        if (this.timer >= 0) {
+            let currentTime = performance.now();
+            let elapsedTime = currentTime - this.previousTime;
+            this.timer -= elapsedTime;
+            this.previousTime = currentTime;
+            let percent = this.timer / this.totalTime * 100.0;
+            this.indicator.style.width = "" + percent + "%";
+        }
     }
 }
 

@@ -61,9 +61,9 @@ class LibraryManager {
     }
     addPatron(patron) {
         patron.manager = this;
-        //this.patrons.push(patron);
         this.patrons[patron.ID] = patron;
         this.requestsBox.appendChild(patron.display());
+        patron.startTimer(60000);
     }
     addBook(book) {
         //this.books.push(book);
@@ -111,9 +111,11 @@ class LibraryManager {
         }
     }
     update() {
-        // If request fulfilled locally but doesn't show up in shared, try updating shared again
+        
         for (var i in this.patrons) {
             let p = this.patrons[i];
+            p.update();
+            // If request fulfilled locally but doesn't show up in shared, try updating shared again
             if (p.fulfilled && (this.shared.patrons[p.ID].fulfilled == -1)) { 
                 this.shared.patrons[p.ID].fulfilled = p.bookID; 
                 this.shared.updateCount += 1;
