@@ -128,10 +128,10 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			strokeWeight(2);
 			textSize(30);
 			fill('black');
-			textFont('Grascii');
 
 			push();
 			rotate(90);
+			textFont('Grascii');
 			text(this.title, 0 - textWidth(this.title) / 2, textAscent(this.title) - 10);
 			pop();
 
