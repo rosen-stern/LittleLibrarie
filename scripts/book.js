@@ -1,4 +1,4 @@
-export { Book, genres, bookLengths, bookHeights, generateTitle, generateAuthor };
+export { Book, genres, bookLengths, bookHeights, bookLengthNames, bookHeightNames, generateTitle, generateAuthor };
 import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
@@ -6,8 +6,10 @@ import { playSound } from "./sounds.js";
 import { ground, wallA, wallB } from "./level.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
-let bookLengths = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
-let bookHeights = ["squat", "medium-height", "tall"];
+let bookLengths = [32, 62, 88];
+let bookHeights = [94, 124, 184]; 
+let bookLengthNames = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
+let bookHeightNames = ["squat", "medium-height", "tall"];
 
 let colorMap = { "lavender": "#e6e6fa", "bisque": "#ffe4c4", "darkseagreen": "#8fbc8f", "lightcyan": "#e0ffff" }
 
@@ -41,15 +43,15 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.playedPickUpSound = false;
 
 		switch (this.length) {
-			case 40:
+			case bookLengths[0]:
 				this.sound_pickup = "thin_pickup";
 				this.sound_drop = "thin_drop";
 				break;
-			case 60:
+			case bookLengths[1]:
 				this.sound_pickup = "medium_pickup";
 				this.sound_drop = "medium_drop";
 				break;
-			case 80:
+			case bookLengths[2]:
 				this.sound_pickup = "thick_pickup";
 				this.sound_drop = "thick_drop";
 				break;
@@ -70,6 +72,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 		// Generate book art here using title+author+genre
 		let img = renderBookArt(this.genre);
+		let outline = getBookImage(this);
 
 		// Set Sprite attributes needed for Book
 		this.width = length;
@@ -78,7 +81,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.x = x;
 		this.y = y;
 		this.img = img;
-
+		this.outline = outline;
 
 
 		// COLLISIONS
@@ -102,11 +105,11 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			fill(colorMap[this.genre]);
 			if (this.grabbedByOther) {
 				stroke(this.strokeColorOther);
-				strokeWeight(5);
+				strokeWeight(10);
 			}
 			else if (this.grabbed) {
 				stroke(this.strokeColorMe);
-				strokeWeight(5);
+				strokeWeight(10);
 				if (!this.playedPickUpSound) {
 					playSound(this.sound_pickup);
 					this.playedPickUpSound = true;
@@ -115,12 +118,12 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			}
 			else {
 				stroke('black');
-				strokeWeight(1);
+				strokeWeight(0);
 			}
 
 			//images
 			rect(-this.width / 2, -this.height / 2, this.width, this.height);
-			image(this.img);
+			image(this.outline, 0, 0);
 			image(this.img, 0, 0);
 
 			//titles
@@ -216,6 +219,17 @@ function renderBookArt(genre) {
 	else if (genre == "darkseagreen") { return load('assets/genrePattern3.png'); }
 	else if (genre == "lightcyan") { return load('assets/genrePattern4.png'); }
 	return load('assets/genrePattern.png');;
+}
+
+function getBookImage(book) {
+	let imagePath = "";
+	if (book.height < bookHeights[1] - 1) {imagePath += "Short-book";}
+	else if (book.height > bookHeights[1] + 1) { imagePath += "Tall-book"; }
+	else { imagePath += "Medium-book"; }
+	if (book.length < bookLengths[1] - 1) {imagePath += "-1.png";}
+	else if (book.length > bookLengths[1] + 1) { imagePath += "-3.png"; }
+	else { imagePath += "-2.png"; }
+	return load('assets/images/' + imagePath);
 }
 
 function generateTitle() {

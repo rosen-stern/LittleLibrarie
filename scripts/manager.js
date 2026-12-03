@@ -1,5 +1,5 @@
 import { Patron } from './patron.js';
-import { Book, genres, bookLengths, bookHeights, generateTitle, generateAuthor } from './book.js';
+import { Book, genres, bookLengths, bookHeights, bookLengthNames, bookHeightNames, generateTitle, generateAuthor } from './book.js';
 export { LibraryManager, requestsContainer, getRandomInt }
 
 
@@ -274,7 +274,7 @@ function generatePatron(i) {
     let bookLength = getRandomInt(3);
     let bookHeight = getRandomInt(3);
     let bookGenre = genres[getRandomInt(4)];
-    let requestText = "A " + bookHeights[bookHeight] + " " + bookGenre + " " + bookLengths[bookLength];
+    let requestText = "A " + bookHeightNames[bookHeight] + " " + bookGenre + " " + bookLengthNames[bookLength];
     let requestInfo = { length: bookLength, height: bookHeight, genre: bookGenre };
     return { id: i, image: "z", request: requestText, requestInfo: requestInfo, fulfilled: -1, patience: 100, score: -1 }
 }
@@ -304,8 +304,8 @@ function getRandomInt(max) {
 function generateBook(i) {
     return {
         id: i,
-        length: (getRandomInt(3) + 2) * 20,
-        height: (getRandomInt(3) + 3) * 40,
+        length: bookLengths[getRandomInt(3)], /*[(getRandomInt(3) + 5) * 10,*/
+        height: bookHeights[getRandomInt(3)], /*(getRandomInt(3) + 1.25) * 60,*/
         title: generateTitle(), 
         author: generateAuthor(),
         genre: genres[getRandomInt(4)],
