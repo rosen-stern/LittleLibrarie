@@ -21,21 +21,14 @@ class LevelManager {
     this.ball.diameter = 50;
     this.ball.img = ':)';
 
-    groundA = new Sprite();
-    groundA.x = -120;
-    groundA.width = 220;
-    groundA.rotation = 30;
-    groundA.physics = STATIC;
-    groundA.stroke = 'black';
-    groundA.strokeWeight = 1;
-
-    groundB = new Sprite();
-    groundB.x = 120;
-    groundB.width = 220;
-    groundB.rotation = -30;
-    groundB.physics = STATIC;
-    groundB.stroke = 'black';
-    groundB.strokeWeight = 1;
+    let shelfA = new Sprite();
+    shelfA.x = 120;
+    shelfA.width = 280;
+    shelfA.physics = STATIC;
+    shelfA.stroke = '';
+    shelfA.strokeWeight = 0;
+    shelfA.fill = '#00000000';
+    shelfA.img = load('assets/images/Top-shelf.png')
 
     ground = new Sprite();
     ground.y = 300;
