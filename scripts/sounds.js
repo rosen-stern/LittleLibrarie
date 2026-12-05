@@ -5,7 +5,12 @@ const sounds = new Map();
 
 let start_sounds = [];
 
-var volume_level = document.getElementById("volume_slider").value;
+
+var volume_slider = document.getElementById("volume_slider");
+var volume_level = volume_slider.value;
+
+// Update volume when the slider value changes
+volume_slider.addEventListener("input", updateVolume);
 
 
 loadSounds();
@@ -30,7 +35,7 @@ function loadSounds() {
 function addSound(name, location, loop = false, playOnStart = false) {
 
 
-    volume_level = document.getElementById("volume_slider").value;
+    volume_level = volume_slider.value;
 
     temp_sound = new Audio(location);
     temp_sound.loop = loop;
@@ -68,15 +73,12 @@ sounds.get(name).play().catch(error => {
 }
 
 function updateVolume() {
-    volume_level = document.getElementById("volume_slider").value;
+    volume_level = volume_slider.value;
 
     for (const [name, sound] of sounds) {
         sound.volume = volume_level / 100;
     }
 }
-
-// Update volume when the slider value changes
-document.getElementById("volume_slider").addEventListener("input", updateVolume);
 
 
 // Sounds that play on loop at the start of the game (on click of DOM)
