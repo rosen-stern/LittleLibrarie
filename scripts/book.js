@@ -84,22 +84,24 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.outline = outline;
 		this.grabbed = false;
 
-		// COLLISIONS
-		this.collides(ground, () => {
-			if (!this.grabbed) playSound(this.sound_drop); 
-    });
 
-	this.collides(wallA, () => {
-	  	if (!this.grabbed) playSound(this.sound_drop); 
-    });
 
-	this.collides(wallB, () => {
-	  	if (!this.grabbed) playSound(this.sound_drop); 
-    });
+	// 	// COLLISIONS. COMMENTED OUT BECAUSE BROWSERS DON'T ALLOW AUTO-PLAY OF SOUND EFFECTS
+	// 	this.collides(ground, () => {
+	// 		if (!this.grabbed) playSound(this.sound_drop); 
+    // });
+
+	// this.collides(wallA, () => {
+	//   	if (!this.grabbed) playSound(this.sound_drop); 
+    // });
+
+	// this.collides(wallB, () => {
+	//   	if (!this.grabbed) playSound(this.sound_drop); 
+    // });
 		
-		this.collides(shelfA, () => {
-	  	if (!this.grabbed) playSound(this.sound_drop);
-    });
+	// 	this.collides(shelfA, () => {
+	//   	if (!this.grabbed) playSound(this.sound_drop);
+    // });
 
 
 		// Use attributes to render Book

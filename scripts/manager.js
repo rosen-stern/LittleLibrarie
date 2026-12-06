@@ -1,6 +1,6 @@
 import { Patron } from './patron.js';
 import { Book, genres, bookLengths, bookHeights, bookLengthNames, bookHeightNames, generateTitle, generateAuthor } from './book.js';
-export { LibraryManager, requestsContainer, getRandomInt }
+export { LibraryManager, requestsContainer, getRandomInt, generatePatron }
 
 
 let trackObjectsWithHost = true;

@@ -1,5 +1,6 @@
 export { Patron };
 import { playSound } from './sounds.js';
+// import {shared}
 
 class Patron {
     element = null;
@@ -16,6 +17,7 @@ class Patron {
         this.data = data;
         this.image = renderPatronArt(this.imageString);
         this.timer = -1.0;  // If positive and not paused, counts down via browser clock
+
     }
     display() {
         let el = createEl('div', '');
@@ -82,7 +84,8 @@ class Patron {
         progressBar.appendChild(indicator);
         request_div.appendChild(progressBar);
 
-        playSound("patron_new_request");
+        //COMMENTED OUT BECAUSE BROWSERS DON'T ALLOW AUTO-PLAY OF SOUND EFFECTS
+        // playSound("patron_new_request");
 
 
         console.log("made patron element for ID " + this.ID + " with request: " + this.request);
