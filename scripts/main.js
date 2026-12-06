@@ -53,8 +53,6 @@ q5.update = function () {
   background('skyblue');
 
   if (shared.x != currentx || shared.y != currenty) {
-    lvlManager.ball.vel.y = -5;
-
     currentx = shared.x;
     currenty = shared.y;
   }
