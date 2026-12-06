@@ -9,7 +9,7 @@ import { book_font } from "./main.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = [32, 62, 88];
-let bookHeights = [94, 124, 184]; 
+let bookHeights = [94, 124, 184];
 let bookLengthNames = ["novelette", "novel", "tome"];  //["short", "medium", "long"]
 let bookHeightNames = ["squat", "medium-height", "tall"];
 
@@ -36,14 +36,17 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.id = id;
 		this.length = length;
 		this.height = height;
-
-		let temp_title_length = getRandomInt(3) + 1;
-
 		this.title = "";
 
-		for(var i = 0; i < temp_title_length; i++) {
-			this.title += title[i] + "";
+		this.title_length = (this.id % 3) + 1;
+console.log(this.title_length)
+		for (var x = 0; x < this.title_length; x++) {
+			this.title += title[x];
+			console.log(title[x])
 		}
+
+		console.log(this.title)
+
 
 		this.author = author;
 
@@ -95,22 +98,22 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 
 
-	// 	// COLLISIONS. COMMENTED OUT BECAUSE BROWSERS DON'T ALLOW AUTO-PLAY OF SOUND EFFECTS
-	// 	this.collides(ground, () => {
-	// 		if (!this.grabbed) playSound(this.sound_drop); 
-    // });
+		// 	// COLLISIONS. COMMENTED OUT BECAUSE BROWSERS DON'T ALLOW AUTO-PLAY OF SOUND EFFECTS
+		// 	this.collides(ground, () => {
+		// 		if (!this.grabbed) playSound(this.sound_drop); 
+		// });
 
-	// this.collides(wallA, () => {
-	//   	if (!this.grabbed) playSound(this.sound_drop); 
-    // });
+		// this.collides(wallA, () => {
+		//   	if (!this.grabbed) playSound(this.sound_drop); 
+		// });
 
-	// this.collides(wallB, () => {
-	//   	if (!this.grabbed) playSound(this.sound_drop); 
-    // });
-		
-	// 	this.collides(shelfA, () => {
-	//   	if (!this.grabbed) playSound(this.sound_drop);
-    // });
+		// this.collides(wallB, () => {
+		//   	if (!this.grabbed) playSound(this.sound_drop); 
+		// });
+
+		// 	this.collides(shelfA, () => {
+		//   	if (!this.grabbed) playSound(this.sound_drop);
+		// });
 
 
 		// Use attributes to render Book
@@ -239,10 +242,10 @@ function renderBookArt(genre) {
 
 function getBookImage(book) {
 	let imagePath = "";
-	if (book.height < bookHeights[1] - 1) {imagePath += "Short-book";}
+	if (book.height < bookHeights[1] - 1) { imagePath += "Short-book"; }
 	else if (book.height > bookHeights[1] + 1) { imagePath += "Tall-book"; }
 	else { imagePath += "Medium-book"; }
-	if (book.length < bookLengths[1] - 1) {imagePath += "-1.png";}
+	if (book.length < bookLengths[1] - 1) { imagePath += "-1.png"; }
 	else if (book.length > bookLengths[1] + 1) { imagePath += "-3.png"; }
 	else { imagePath += "-2.png"; }
 	return load('assets/images/' + imagePath);
@@ -260,7 +263,7 @@ function generateTitle() {
 }
 
 function generateAuthor() {
-  // RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
+	// RANDOMLY CHOOSE AUTHOR NAME, BETWEEN 1-3 WORDS
 	let author = "";
 	let temp_author_length = getRandomInt(2) + 1;
 	for (var i = 0; i < temp_author_length; i++) {
