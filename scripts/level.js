@@ -9,17 +9,10 @@ class LevelManager {
   items = [];
   shelves = [];
 
-  ball = null;
-
-  
 
   constructor() {
 
     world.gravity.y = 10;
-
-    this.ball = new Sprite();
-    this.ball.diameter = 50;
-    this.ball.img = ':)';
 
     let shelfA = new Sprite();
     shelfA.x = 120;
@@ -57,5 +50,5 @@ class LevelManager {
   addShelf() {
 
   }
-  
+
 }
