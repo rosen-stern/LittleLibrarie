@@ -1,4 +1,4 @@
-export { playSound }
+export { loadSounds, playSound }
 
 let temp_sound = "";
 const sounds = new Map();
@@ -12,19 +12,14 @@ var volume_level = volume_slider.value;
 // Update volume when the slider value changes
 volume_slider.addEventListener("input", updateVolume);
 
-
-loadSounds();
-
-
-
+// loadSounds();
 
 function loadSounds() {
     addSound("chatter", './assets/sound-effects/atmosphere/walla/crowd.wav', true, true);
     addSound("thin_pickup", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinDrop.wav');
     addSound("medium_pickup", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_MediumDrop.wav');
     addSound("thick_pickup", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThickDrop.wav');
-
-    addSound("thin_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinOversizedDrop.wav');
+    addSound("thin_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThinOversizeDrop.wav');
     addSound("medium_drop", './assets/sound-effects/physics/drop/PAPRMisc_ Audio_Antiques_MediumOversizedDrop.wav');
     addSound("thick_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThickOversizedDrop.wav');
 
@@ -41,7 +36,7 @@ function addSound(name, location, loop = false, playOnStart = false) {
     temp_sound.loop = loop;
     temp_sound.preload = 'auto';
 
-// await new Promise(resolve => temp_sound.addEventListener('canplaythrough', resolve, { once: true }));
+    // await new Promise(resolve => temp_sound.addEventListener('canplaythrough', resolve, { once: true }));
 
     sounds.set(name, temp_sound)
 
@@ -62,13 +57,17 @@ function addSound(name, location, loop = false, playOnStart = false) {
 
 }
 
-function playSound(name){
+function playSound(name) {
 
-console.log("PLaying: " + name);
+    console.log("Playing: " + name);
 
-sounds.get(name).play().catch(error => {
-            console.log("Playback failed:", error);
-        });
+    sounds.get(name).play().catch(error => {
+        console.log("Playback failed:", error);
+    });
+
+    // sounds[name].play().catch(error => {
+    //             console.log("Playback failed:", error);
+    //         });
 
 }
 

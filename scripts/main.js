@@ -3,6 +3,7 @@ import { Patron } from './patron.js';
 import { LibraryManager } from './manager.js'
 import { me, guests, showCursors, updateMyCursorPosition, cursorSetup } from './cursors.js';
 import { LevelManager } from './level.js'
+import { loadSounds } from './sounds.js'
 
 
 // load the shared object
@@ -31,12 +32,11 @@ canvas.addEventListener("pointerdown", (e) => {
 
 });
 
-
+loadSounds();
 
 q5.setup = function () {
 
 
-// loadSounds();
   cursorSetup()
 
   lvlManager = new LevelManager();

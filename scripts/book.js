@@ -3,7 +3,7 @@ import { bookTitles } from "../assets/words/book-titles.js";
 import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
 import { playSound } from "./sounds.js";
-import { ground, wallA, wallB } from "./level.js";
+import { shelfA, ground, wallA, wallB } from "./level.js";
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = [32, 62, 88];
@@ -82,21 +82,24 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.y = y;
 		this.img = img;
 		this.outline = outline;
-
+		this.grabbed = false;
 
 		// COLLISIONS
 		this.collides(ground, () => {
-	  	playSound(this.sound_drop);
+			if (!this.grabbed) playSound(this.sound_drop); 
     });
 
 	this.collides(wallA, () => {
-	  	playSound(this.sound_drop);
+	  	if (!this.grabbed) playSound(this.sound_drop); 
     });
 
 	this.collides(wallB, () => {
-	  	playSound(this.sound_drop);
+	  	if (!this.grabbed) playSound(this.sound_drop); 
     });
-
+		
+		this.collides(shelfA, () => {
+	  	if (!this.grabbed) playSound(this.sound_drop);
+    });
 
 
 		// Use attributes to render Book
