@@ -38,12 +38,8 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.height = height;
 		this.title = "";
 
-		this.title_length = (this.id % 3) + 1;
-console.log(this.title_length)
-		for (var x = 0; x < this.title_length; x++) {
-			this.title += title[x];
-			console.log(title[x])
-		}
+		this.title = bookTitles[id].slice(0, (id % 3) + 1); // Take first 1-3 chars of the title string
+		this.title.trim();
 
 		console.log(this.title)
 
@@ -205,7 +201,7 @@ console.log(this.title_length)
 	}
 	updateFromShared(info) {
 
-		if(info.title){
+		if (info.title) {
 			this.title = info.title;
 		}
 
@@ -257,14 +253,8 @@ function getBookImage(book) {
 }
 
 function generateTitle() {
-	// RANDOMLY CHOOSE TITLE, BETWEEN 1-3 WORDS
-	let title = "";
-	let temp_title_length = getRandomInt(2) + 1;
-	for (var i = 0; i < temp_title_length; i++) {
 
-		title += bookTitles[getRandomInt(bookTitles.length)] + " ";
-	}
-	return title;
+	return bookTitles[getRandomInt(bookTitles.length)];
 }
 
 function generateAuthor() {
