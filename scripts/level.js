@@ -1,6 +1,6 @@
-export { LevelManager, ground, groundA, groundB, wallA, wallB };
+export { LevelManager, shelfA, ground, groundA, groundB, wallA, wallB };
 
-let groundA, groundB, ground, wallA, wallB;
+let shelfA, ground, groundA, groundB, wallA, wallB;
 
 
 
@@ -31,6 +31,7 @@ class LevelManager {
     shelfA.img = load('assets/images/Top-shelf.png')
 
     ground = new Sprite();
+    ground.fill = 'brown';
     ground.y = 300;
     ground.width = 1920 + 48;
     ground.physics = STATIC;
