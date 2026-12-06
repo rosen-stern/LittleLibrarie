@@ -204,6 +204,11 @@ console.log(this.title_length)
 		return null;
 	}
 	updateFromShared(info) {
+
+		if(info.title){
+			this.title = info.title;
+		}
+
 		if (info.fulfilled) {
 			this.grabbable = false;
 			this.loaned = true;
