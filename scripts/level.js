@@ -14,7 +14,7 @@ class LevelManager {
 
     world.gravity.y = 10;
 
-    let shelfA = new Sprite();
+    shelfA = new Sprite();
     shelfA.x = 120;
     shelfA.width = 280;
     shelfA.physics = STATIC;
