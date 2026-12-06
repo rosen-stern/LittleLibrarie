@@ -4,7 +4,7 @@ import { LibraryManager, generatePatron } from './manager.js'
 import { me, guests, showCursors, updateMyCursorPosition, cursorSetup } from './cursors.js';
 import { LevelManager } from './level.js'
 import { loadSounds } from './sounds.js'
-
+export { book_font }
 
 // load the shared object
 // and provide starting values for the object to be used
@@ -18,6 +18,8 @@ await Canvas(1400, 600);
 
 let libManager = null;
 let lvlManager = null;
+
+let book_font = null;
 
 
 // Game mechanics
@@ -36,6 +38,7 @@ loadSounds();
 
 q5.setup = function () {
 
+  book_font = loadFont('./assets/fonts/Yarndings20-Regular.ttf');
 
   cursorSetup()
 
@@ -73,22 +76,22 @@ p5.mouseMoved = function () {
 
 p5.mouseDragged = function () {
   updateMyCursorPosition();
-} 
+}
 
 
 
 function newPatron(time) {
   if (p5party.isHost()) {
     setTimeout(() => {
-    const newId = Object.keys(shared.patrons).length + 1;
-    shared.patrons[newId] = generatePatron(newId); // Add to shared data
-    libManager.addPatron(new Patron(
-      newId,
-      shared.patrons[newId].image,
-      shared.patrons[newId].request,
-      shared.patrons[newId].data
-    ));
-  }, time);
+      const newId = Object.keys(shared.patrons).length + 1;
+      shared.patrons[newId] = generatePatron(newId); // Add to shared data
+      libManager.addPatron(new Patron(
+        newId,
+        shared.patrons[newId].image,
+        shared.patrons[newId].request,
+        shared.patrons[newId].data
+      ));
+    }, time);
   }
 
 }

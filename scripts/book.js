@@ -4,6 +4,8 @@ import { authorNames } from "../assets/words/author-names.js";
 import { getRandomInt } from "./manager.js";
 import { playSound } from "./sounds.js";
 import { shelfA, ground, wallA, wallB } from "./level.js";
+import { book_font } from "./main.js";
+
 
 let genres = ["lavender", "bisque", "darkseagreen", "lightcyan"];
 let bookLengths = [32, 62, 88];
@@ -12,7 +14,6 @@ let bookLengthNames = ["novelette", "novel", "tome"];  //["short", "medium", "lo
 let bookHeightNames = ["squat", "medium-height", "tall"];
 
 let colorMap = { "lavender": "#e6e6fa", "bisque": "#ffe4c4", "darkseagreen": "#8fbc8f", "lightcyan": "#e0ffff" }
-
 
 // Constructor for book sprite
 // This is for rendering the books and listening for clicks/grabs
@@ -35,7 +36,15 @@ class Book extends class { constructor() { return new Sprite(); } } {
 		this.id = id;
 		this.length = length;
 		this.height = height;
-		this.title = title;
+
+		let temp_title_length = getRandomInt(3) + 1;
+
+		this.title = "";
+
+		for(var i = 0; i < temp_title_length; i++) {
+			this.title += title[i] + "";
+		}
+
 		this.author = author;
 
 
@@ -129,7 +138,7 @@ class Book extends class { constructor() { return new Sprite(); } } {
 			//images
 			rect(-this.width / 2, -this.height / 2, this.width, this.height);
 			image(this.outline, 0, 0);
-			image(this.img, 0, 0);
+			// image(this.img, 0, 0);
 
 			//titles
 			stroke('black');
@@ -139,7 +148,9 @@ class Book extends class { constructor() { return new Sprite(); } } {
 
 			push();
 			rotate(90);
-			textFont('Grascii');
+			textFont(book_font);
+			strokeWeight(0);
+			// fill('red')
 			text(this.title, 0 - textWidth(this.title) / 2, textAscent(this.title) - 10);
 			pop();
 

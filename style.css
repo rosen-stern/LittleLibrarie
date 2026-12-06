@@ -1,12 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Micro+5&display=swap');
-
-@font-face {
-    font-family: 'Grascii';
-    src: url('./assets/fonts/Grascii-Regular.woff2') format('woff2');
-
-    font-weight: normal;
-    font-style: normal;
-}
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Yarndings+20&display=swap');
 
 :root {
     --pixel: 'Micro 5', monospace;
