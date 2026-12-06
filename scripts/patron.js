@@ -1,4 +1,5 @@
 export { Patron };
+import { playSound } from './sounds.js';
 
 class Patron {
     element = null;
@@ -80,6 +81,11 @@ class Patron {
 
         progressBar.appendChild(indicator);
         request_div.appendChild(progressBar);
+
+        playSound("patron_new_request");
+
+
+        console.log("made patron element for ID " + this.ID + " with request: " + this.request);
 
         return this.element;
     }

@@ -23,7 +23,7 @@ function loadSounds() {
     addSound("medium_drop", './assets/sound-effects/physics/drop/PAPRMisc_ Audio_Antiques_MediumOversizedDrop.wav');
     addSound("thick_drop", './assets/sound-effects/physics/drop/PAPRMisc_Audio_Antiques_ThickOversizedDrop.wav');
 
-
+    addSound("patron_new_request", './assets/sound-effects/cue/BELLHand_Metallic Bell_ 22_MWSFX_SEC.wav');
 
 }
 
